@@ -1,19 +1,5 @@
 class Solution {
     public int reverse(int x) {
-        int rev = 0;
-        while(x!=0){
-            int digit = x%10;
-             x = x/10;
-            if(rev>Integer.MAX_VALUE/10||(rev==Integer.MAX_VALUE/10 && digit>7))
-                return 0;
-            
-            if(rev<Integer.MIN_VALUE/10||(rev==Integer.MIN_VALUE/10 && digit<-8))
-                return 0;
-            
-            rev = rev*10+digit;
-           
-        }
-        return rev;
-        
+        int r = 0; while (x != 0) { int d = x % 10; x /= 10; if (r > 214748364 || (r == 214748364 && d > 7) || r < -214748364 || (r == -214748364 && d < -8)) return 0; r = r * 10 + d; } return r;
     }
 }
